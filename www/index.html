@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SparkVerse — Bright Modern Lessons &amp; Floating Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="ads.js"></script>
+  <script src="confetti.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #E0E7FF 0%, #F1F5F9 50%, #CCFBF1 100%);
+      color: #0F172A;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      max-height: 880px;
+      position: relative;
+      overflow: hidden;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 520px) {
+      .app-shell {
+        height: 92vh;
+        border-radius: 36px;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.14);
+      }
+    }
+    .card-light {
+      background: #FFFFFF;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+    .floating-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.28s ease-in-out; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+
+    <!-- ==================== BRIGHT MODERN SPLASH ==================== -->
+    <section id="view-splash" class="absolute inset-0 z-30 bg-gradient-to-b from-indigo-50 via-white to-sky-50 flex flex-col justify-between p-6 transition-opacity duration-300">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 font-display font-extrabold text-sm">SV</div>
+          <span class="font-display font-bold text-lg tracking-tight text-slate-900">SparkVerse</span>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold">v6.0 Light</span>
+      </div>
+
+      <div class="flex flex-col items-center text-center my-auto">
+        <div class="w-36 h-36 rounded-3xl bg-white border border-slate-200 flex items-center justify-center mb-6 shadow-xl shadow-indigo-500/10 animate-float">
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4F46E5"/>
+                <stop offset="100%" stop-color="#0EA5E9"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="24" width="80" height="72" rx="24" fill="#EEF2FF" stroke="url(#g1)" stroke-width="4"/>
+            <circle cx="44" cy="54" r="7" fill="#4F46E5"/>
+            <circle cx="76" cy="54" r="7" fill="#0EA5E9"/>
+            <path d="M46 74 Q60 84 74 74" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+            <line x1="60" y1="10" x2="60" y2="24" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="10" r="5" fill="#F59E0B"/>
+          </svg>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl leading-tight text-slate-900">
+          Learn Smart.<br />
+          <span class="bg-gradient-to-r from-indigo-600 to-sky-500 bg-clip-text text-transparent">Play 15 Live Games!</span>
+        </h1>
+        <p class="text-sm text-slate-500 mt-3 max-w-[300px] leading-relaxed font-medium">
+          Clean bright design with 14 18+ lessons, 6 Kids lessons, and 15 addictive modern games!
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <button id="btn-enter-pro" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-display font-bold text-sm shadow-lg shadow-indigo-500/25 flex items-center justify-between px-5 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
+          <span>🔥 18+ Zone (14 Lessons + 6 Games)</span>
+          <span>→</span>
+        </button>
+        <button id="btn-enter-kids" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 text-white font-display font-bold text-sm shadow-lg shadow-sky-500/25 flex items-center justify-between px-5 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
+          <span>🧸 Kids Zone (6 Lessons + 9 Games)</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== BRIGHT TOP BAR ==================== -->
+    <header class="px-4 pt-3.5 pb-3 flex items-center justify-between border-b border-slate-200/80 bg-white/85 backdrop-blur-md z-10">
+      <div class="flex bg-slate-100 rounded-xl p-1 border border-slate-200/80 text-[11px] font-bold">
+        <button id="switch-pro" class="px-3 py-1 rounded-lg bg-indigo-600 text-white shadow-xs transition cursor-pointer">🔥 18+</button>
+        <button id="switch-kids" class="px-3 py-1 rounded-lg text-slate-500 transition cursor-pointer">🧸 Kids</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
+          Lv.<span id="hud-level">1</span>
+        </div>
+        <div class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-700 flex items-center gap-1">
+          <span>🪙</span><span id="hud-coins">100</span>
+        </div>
+        <button id="btn-mute" aria-label="Toggle Sound" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-sm cursor-pointer">
+          <span id="mute-emoji">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN SCROLL AREA ==================== -->
+    <main class="flex-1 overflow-y-auto no-scrollbar pb-28">
+
+      <!-- TAB: 18+ LESSONS (14) -->
+      <section id="tab-lessons" class="p-4 space-y-4">
+        <div class="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white p-4 shadow-lg shadow-indigo-500/20">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">18+ Mastery · Scales Game Speed</div>
+              <div id="lesson-prog-text" class="font-display font-bold text-lg mt-0.5">0 / 14 Lessons Done</div>
+            </div>
+            <div id="lesson-prog-pct" class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center font-display font-bold text-xs">Lv.1</div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/20 mt-3 overflow-hidden">
+            <div id="lesson-prog-bar" class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: 6%"></div>
+          </div>
+        </div>
+        <div id="lessons-container" class="space-y-2.5"></div>
+      </section>
+
+      <!-- TAB: 18+ GAMES (6) -->
+      <section id="tab-games" class="hidden p-4 space-y-3.5">
+        <div class="card-light rounded-3xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Dynamic Difficulty</div>
+            <div id="games-tier-title" class="font-display font-bold text-base text-slate-900">Level 1: Rookie Speed</div>
+            <div class="text-[11px] text-slate-500">Complete 18+ Lessons to unlock harder &amp; faster tiers!</div>
+          </div>
+          <div id="games-tier-badge" class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center font-display font-extrabold text-sm text-white shadow-md">x1</div>
+        </div>
+        <div id="pro-games-list" class="grid grid-cols-1 gap-3"></div>
+      </section>
+
+      <!-- TAB: KIDS LESSONS (6) -->
+      <section id="tab-klessons" class="hidden p-4 space-y-4">
+        <div class="rounded-3xl bg-gradient-to-br from-sky-500 to-teal-500 text-white p-4 shadow-lg shadow-sky-500/20 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-100">Kids Wonder Academy</div>
+            <div id="klesson-prog-text" class="font-display font-bold text-lg mt-0.5">0 / 6 Fun Lessons Done</div>
+          </div>
+          <div class="text-3xl">🚀</div>
+        </div>
+        <div id="klessons-container" class="space-y-2.5"></div>
+      </section>
+
+      <!-- TAB: KIDS GAMES (9 ADDICTIVE GAMES!) -->
+      <section id="tab-kgames" class="hidden p-4 space-y-3.5">
+        <div class="rounded-3xl bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-white p-4 shadow-lg shadow-orange-500/20 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-50">Super Fun Arcade</div>
+            <div class="font-display font-bold text-lg">Kids Arcade (9 Games) 🎉</div>
+          </div>
+          <div class="text-3xl">🎮</div>
+        </div>
+        <div id="kids-games-list" class="grid grid-cols-1 gap-3"></div>
+      </section>
+
+      <!-- TAB: PROFILE / SQUAD -->
+      <section id="tab-squad" class="hidden p-4 space-y-4">
+        <div class="card-light rounded-3xl p-4 flex items-center gap-3.5">
+          <div id="squad-cur-avatar" class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-3xl">🦊</div>
+          <div>
+            <div id="squad-cur-rank" class="text-xs font-bold uppercase text-indigo-600">Level 1 · 0 XP</div>
+            <div id="squad-cur-name" class="font-display font-bold text-lg text-slate-900">Cyber Fox</div>
+          </div>
+        </div>
+        <h2 class="font-display font-bold text-base text-slate-900">Unlock Avatars</h2>
+        <div id="squad-grid" class="grid grid-cols-2 gap-3"></div>
+        <button id="btn-wipe-save" class="w-full py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 font-semibold text-xs cursor-pointer">Reset All Progress</button>
+      </section>
+    </main>
+
+    <!-- ==================== FLOATING PILL BOTTOM NAVIGATION ==================== -->
+    <div class="absolute bottom-4 inset-x-4 z-20 pointer-events-none">
+      <nav class="floating-nav rounded-3xl px-2 py-2 flex items-center justify-around pointer-events-auto">
+        <button data-tab="lessons" id="nav-lessons" class="nav-tab flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-indigo-600 text-white shadow-sm cursor-pointer transition">
+          <span class="text-base leading-none">📘</span><span class="text-xs font-bold">Lessons</span>
+        </button>
+        <button data-tab="games" id="nav-games" class="nav-tab flex items-center gap-1.5 px-4 py-2 rounded-2xl text-slate-500 cursor-pointer transition">
+          <span class="text-base leading-none">🎮</span><span class="text-xs font-bold">Games</span>
+        </button>
+        <button data-tab="klessons" id="nav-klessons" class="nav-tab hidden items-center gap-1.5 px-4 py-2 rounded-2xl bg-sky-500 text-white shadow-sm cursor-pointer transition">
+          <span class="text-base leading-none">🌟</span><span class="text-xs font-bold">Lessons</span>
+        </button>
+        <button data-tab="kgames" id="nav-kgames" class="nav-tab hidden items-center gap-1.5 px-4 py-2 rounded-2xl text-slate-500 cursor-pointer transition">
+          <span class="text-base leading-none">🕹️</span><span class="text-xs font-bold">Games</span>
+        </button>
+        <button data-tab="squad" id="nav-squad" class="nav-tab flex items-center gap-1.5 px-4 py-2 rounded-2xl text-slate-500 cursor-pointer transition">
+          <span class="text-base leading-none">⚡</span><span class="text-xs font-bold">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== LESSON PLAYER OVERLAY ==================== -->
+    <section id="overlay-lesson" class="hidden absolute inset-0 z-40 bg-[#F8FAFC] flex flex-col">
+      <div class="px-4 py-3.5 bg-white border-b border-slate-200 flex items-center justify-between">
+        <button id="btn-close-lesson" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">✕</button>
+        <div class="text-center max-w-[230px]">
+          <div id="lp-cat" class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 truncate">Topic</div>
+          <div id="lp-title" class="font-display font-bold text-sm text-slate-900 truncate">Lesson</div>
+        </div>
+        <div id="lp-step" class="px-3 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-xs">1/4</div>
+      </div>
+      <div id="lp-body" class="flex-1 overflow-y-auto p-5 flex flex-col justify-between"></div>
+    </section>
+
+    <!-- ==================== OVERLAY 1: TAPLANE (Wealth Rush, Balloon Pop, Fruit Rain) ==================== -->
+    <section id="overlay-taplane" class="hidden absolute inset-0 z-40 bg-sky-50 flex flex-col p-4 justify-between">
+      <div class="flex items-center justify-between">
+        <button id="btn-exit-taplane" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">←</button>
+        <div id="tl-badge" class="px-3.5 py-1 rounded-xl bg-indigo-600 text-white font-display font-bold text-xs shadow-sm">Score: 0</div>
+        <div class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-bold text-xs text-slate-700">⏱️ <span id="tl-time">30</span>s</div>
+      </div>
+      <div id="tl-arena" class="relative flex-1 my-2 rounded-3xl bg-gradient-to-b from-sky-100 to-white border border-slate-200 overflow-hidden shadow-inner"></div>
+      <div id="tl-hint" class="text-center text-xs font-semibold text-slate-600">Tap targets!</div>
+    </section>
+
+    <!-- ==================== OVERLAY 2: 3x3 GRID (Focus Laser, Frog Hop, Whack-a-Star) ==================== -->
+    <section id="overlay-gridgame" class="hidden absolute inset-0 z-40 bg-[#F8FAFC] flex flex-col p-4 justify-between">
+      <div class="flex items-center justify-between">
+        <button id="btn-exit-gridgame" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">←</button>
+        <div id="gg-badge" class="px-3.5 py-1 rounded-xl bg-emerald-500 text-white font-display font-bold text-xs shadow-sm">Score: 0</div>
+        <div class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-bold text-xs text-slate-700">⏱️ <span id="gg-time">30</span>s</div>
+      </div>
+      <div id="gg-hint" class="py-2 px-3 rounded-xl bg-white border border-slate-200 text-center font-bold text-xs text-slate-700">Tap targets fast!</div>
+      <div id="gg-grid" class="flex-1 grid grid-cols-3 gap-3 py-3 content-center"></div>
+    </section>
+
+    <!-- ==================== OVERLAY 3: BLITZ (Scam Shield, Speed Logic, Color Match) ==================== -->
+    <section id="overlay-blitz" class="hidden absolute inset-0 z-40 bg-[#F8FAFC] flex flex-col p-4 justify-between">
+      <div class="flex items-center justify-between">
+        <button id="btn-exit-blitz" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">←</button>
+        <div class="px-3 py-1 rounded-xl bg-amber-100 border border-amber-200 text-amber-800 font-bold text-xs">Streak <span id="bz-streak">0</span>🔥</div>
+        <div id="bz-hearts" class="text-sm">❤️❤️❤️</div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+          <span>Score: <span id="bz-score">0</span></span>
+          <span id="bz-timer">6.0s</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+          <div id="bz-fuse" class="h-full bg-gradient-to-r from-indigo-500 to-sky-500 transition-all duration-100" style="width:100%"></div>
+        </div>
+      </div>
+      <div id="bz-card" class="card-light rounded-3xl p-5 my-auto text-center min-h-[190px] flex flex-col items-center justify-center">
+        <span id="bz-tag" class="px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-[10px] uppercase mb-3">Challenge</span>
+        <p id="bz-prompt" class="font-display font-bold text-lg text-slate-900 leading-snug">Loading...</p>
+        <p id="bz-fb" class="hidden mt-3 text-xs font-bold px-3 py-2 rounded-xl"></p>
+      </div>
+      <div id="bz-opts" class="grid grid-cols-2 gap-3 pb-1"></div>
+    </section>
+
+    <!-- ==================== OVERLAY 4: MARKET PULSE (18+) ==================== -->
+    <section id="overlay-market" class="hidden absolute inset-0 z-40 bg-[#F8FAFC] flex flex-col p-4 justify-between">
+      <div class="flex items-center justify-between">
+        <button id="btn-exit-market" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">←</button>
+        <div class="font-display font-bold text-sm text-slate-900">📈 Market Pulse</div>
+        <div class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-bold text-xs text-slate-700">⏱️ <span id="mk-time">30</span>s</div>
+      </div>
+      <div class="card-light rounded-3xl p-4 space-y-2">
+        <div class="flex justify-between text-xs text-slate-500">
+          <span>Cash: <strong id="mk-cash" class="text-slate-900">₹1,000</strong></span>
+          <span>Shares: <strong id="mk-shares" class="text-indigo-600">0</strong></span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div id="mk-price" class="font-display font-extrabold text-3xl text-emerald-600">₹100</div>
+          <div class="text-xs font-bold text-slate-500">Live Ticker</div>
+        </div>
+        <canvas id="mk-canvas" class="w-full h-40 rounded-2xl bg-slate-50 border border-slate-200"></canvas>
+      </div>
+      <div class="grid grid-cols-2 gap-3 pb-2">
+        <button id="btn-mk-buy" class="py-4 rounded-2xl bg-emerald-500 text-white font-display font-extrabold text-base cursor-pointer active:scale-95 transition shadow-md">BUY 1 SHARE</button>
+        <button id="btn-mk-sell" class="py-4 rounded-2xl bg-rose-500 text-white font-display font-extrabold text-base cursor-pointer active:scale-95 transition shadow-md">SELL ALL</button>
+      </div>
+    </section>
+
+    <!-- ==================== OVERLAY 5: MOVER (Snack Catcher, Space Dodge, Hustle Dodge) ==================== -->
+    <section id="overlay-mover" class="hidden absolute inset-0 z-40 bg-[#F8FAFC] flex flex-col p-4 justify-between">
+      <div class="flex items-center justify-between">
+        <button id="btn-exit-mover" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">←</button>
+        <div id="mv-badge" class="px-3.5 py-1 rounded-xl bg-sky-500 text-white font-bold text-xs">Score: 0</div>
+        <div id="mv-hearts" class="text-sm">❤️❤️❤️</div>
+      </div>
+      <div id="mv-arena" class="relative flex-1 my-2 rounded-3xl bg-gradient-to-b from-sky-50 to-white border border-slate-200 overflow-hidden touch-none">
+        <div id="mv-player" class="absolute bottom-3 w-16 h-11 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 flex items-center justify-center text-2xl shadow-md" style="left:140px;">🧺</div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="btn-mv-left" class="py-3.5 rounded-2xl bg-white border border-slate-200 text-slate-800 font-display font-bold text-base cursor-pointer active:scale-95 shadow-sm">⬅️ LEFT</button>
+        <button id="btn-mv-right" class="py-3.5 rounded-2xl bg-white border border-slate-200 text-slate-800 font-display font-bold text-base cursor-pointer active:scale-95 shadow-sm">RIGHT ➡️</button>
+      </div>
+    </section>
+
+    <!-- ==================== OVERLAY 6: ANIMAL PARTY MEMORY ==================== -->
+    <section id="overlay-kmem" class="hidden absolute inset-0 z-40 bg-[#F8FAFC] flex flex-col p-4 justify-between">
+      <div class="flex items-center justify-between">
+        <button id="btn-exit-kmem" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">←</button>
+        <div class="font-display font-bold text-base text-slate-900">🐼 Animal Party</div>
+        <div class="px-3 py-1 rounded-xl bg-amber-100 text-amber-800 font-bold text-xs">Moves: <span id="kmem-moves">0</span></div>
+      </div>
+      <div id="kmem-grid" class="flex-1 grid grid-cols-3 gap-3 py-4 content-center"></div>
+    </section>
+
+    <!-- ==================== OVERLAY 7: MELODY SIMON SAYS (NEW KIDS GAME!) ==================== -->
+    <section id="overlay-simon" class="hidden absolute inset-0 z-40 bg-[#F8FAFC] flex flex-col p-4 justify-between">
+      <div class="flex items-center justify-between">
+        <button id="btn-exit-simon" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">←</button>
+        <div class="font-display font-bold text-base text-slate-900">🎵 Melody Simon</div>
+        <div class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-xs">Round: <span id="sim-round">1</span></div>
+      </div>
+      <div id="sim-status" class="py-2.5 px-4 rounded-2xl bg-white border border-slate-200 text-center font-display font-bold text-sm text-slate-700">Watch the glowing beat!</div>
+      <div class="flex-1 grid grid-cols-2 gap-4 py-6 content-center">
+        <button data-pad="0" class="sim-pad h-32 rounded-3xl bg-rose-400 text-white text-4xl font-bold shadow-lg active:scale-95 transition cursor-pointer">🍓</button>
+        <button data-pad="1" class="sim-pad h-32 rounded-3xl bg-sky-400 text-white text-4xl font-bold shadow-lg active:scale-95 transition cursor-pointer">🐳</button>
+        <button data-pad="2" class="sim-pad h-32 rounded-3xl bg-amber-400 text-white text-4xl font-bold shadow-lg active:scale-95 transition cursor-pointer">🌟</button>
+        <button data-pad="3" class="sim-pad h-32 rounded-3xl bg-emerald-400 text-white text-4xl font-bold shadow-lg active:scale-95 transition cursor-pointer">🐸</button>
+      </div>
+    </section>
+
+    <!-- ==================== REWARD MODAL ==================== -->
+    <div id="modal-reward" class="hidden absolute inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="bg-white rounded-3xl p-6 w-full max-w-[320px] text-center shadow-2xl border border-slate-200">
+        <div class="text-4xl mb-2">🏆</div>
+        <h3 id="rew-title" class="font-display font-bold text-2xl text-slate-900">Complete!</h3>
+        <p id="rew-sub" class="text-xs text-slate-500 mt-1 font-medium">Great run!</p>
+        <div class="grid grid-cols-2 gap-3 my-4">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+            <div class="text-[10px] font-bold uppercase text-amber-700">Coins</div>
+            <div id="rew-coins" class="font-display font-bold text-xl text-slate-900">+0 🪙</div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+            <div class="text-[10px] font-bold uppercase text-sky-700">XP</div>
+            <div id="rew-xp" class="font-display font-bold text-xl text-slate-900">+0 ⚡</div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button hidden id="bonus-ad" class="w-full py-3 rounded-xl bg-amber-100 text-slate-900 font-semibold">Watch an ad for 25 coins</button>
+          <button id="btn-rew-again" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-display font-bold text-sm cursor-pointer">Play Again</button>
+          <button id="btn-rew-home" class="w-full py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm cursor-pointer">Back</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== AUDIO ====================
+    const SFX = (() => {
+      let ctx = null, muted = false;
+      function play(f, t = 'triangle', d = 0.08, v = 0.11, ef = null) {
+        if (muted) return;
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = t; o.frequency.setValueAtTime(f, ctx.currentTime);
+        if (ef) o.frequency.exponentialRampToValueAtTime(ef, ctx.currentTime + d);
+        g.gain.setValueAtTime(v, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + d);
+      }
+      return {
+        toggle: () => { muted = !muted; document.getElementById('mute-emoji').textContent = muted ? '🔇' : '🔊'; if (!muted) play(540, 'triangle', 0.08, 0.1, 720); },
+        tap: () => play(420, 'triangle', 0.06, 0.09, 560),
+        pop: () => play(600, 'sine', 0.08, 0.12, 940),
+        note: (f) => play(f, 'sine', 0.22, 0.16),
+        win: () => { play(523, 'triangle', 0.09, 0.12); setTimeout(() => play(659, 'triangle', 0.09, 0.12), 75); setTimeout(() => play(784, 'triangle', 0.15, 0.14), 150); },
+        oops: () => play(170, 'sawtooth', 0.2, 0.11, 95)
+      };
+    })();
+    function fireConfetti() { if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 60, origin: { y: 0.65 } }); }
+
+    // ==================== 14 PROPER 18+ LESSONS ====================
+    const PRO_LESSONS = [
+      { id: 'p1', cat: '18+ Finance', title: '50/30/20 Budget & SIPs', icon: '💸', slides: [{ h: 'Pay Yourself First', body: 'Allocate 50% Needs, 30% Wants, and 20% Savings/SIPs the day your income arrives.', note: 'Automate SIPs so you never forget.' }, { h: 'Rule of 72', body: '72 ÷ annual return = years to double money. At 12%, money doubles every 6 years!', note: 'Starting at 20 beats starting at 30.' }], quiz: [{ q: 'At 9% return, money doubles in:', opts: ['6 yrs', '8 yrs', '12 yrs'], ans: 1, exp: '72 ÷ 9 = 8 years.' }] },
+      { id: 'p2', cat: '18+ Finance', title: 'Emergency Fund & Credit Score', icon: '🏦', slides: [{ h: '3–6 Months Runway', body: 'Keep 3–6 months of bare expenses in a liquid account before taking high market risks.', note: 'Prevents panic-selling investments.' }, { h: 'Credit Utilization < 30%', body: 'Never max out credit cards; keep usage below 30% and pay full statement—not minimum due!', note: 'Minimum due traps you in 36%+ APR interest.' }], quiz: [{ q: 'Safe credit card utilization is:', opts: ['Below 30%', '95%', '100%'], ans: 0, exp: 'Keeping usage under 30% boosts your credit score.' }] },
+      { id: 'p3', cat: '18+ Finance', title: 'Index Funds vs Stock Picking', icon: '📈', slides: [{ h: 'Why Index Funds Win', body: 'Low-cost index funds diversify across top companies automatically with tiny fees.', note: 'Even pros struggle to beat the index long-term.' }], quiz: [{ q: 'Main advantage of index funds?', opts: ['Guaranteed 100% daily gain', 'Low cost + instant diversification', 'Zero market movement'], ans: 1, exp: 'Low fees + broad diversification.' }] },
+      { id: 'p4', cat: '18+ Finance', title: 'Tax Basics & In-Hand Pay', icon: '🧾', slides: [{ h: 'Gross vs Net Income', body: 'Always plan your lifestyle around in-hand (post-tax) salary, not CTC!', note: 'Know your tax slab and eligible deductions.' }], quiz: [{ q: 'Budget your rent using:', opts: ['CTC', 'In-hand salary', 'Bonus rumors'], ans: 1, exp: 'Always budget from actual in-hand cash.' }] },
+      { id: 'p5', cat: '18+ Career', title: 'Deep Work & Dopamine Detox', icon: '⚡', slides: [{ h: 'Attention Residue', body: 'Every quick phone check costs 15–20 mins of deep focus recovery.', note: 'Use 25-min DND sprints.' }], quiz: [{ q: 'Phone pings during study cause:', opts: ['Attention residue', 'Higher IQ', 'Faster typing'], ans: 0, exp: 'Task-switching ruins deep focus.' }] },
+      { id: 'p6', cat: '18+ Career', title: 'Resume Impact Formula (XYZ)', icon: '📄', slides: [{ h: 'Accomplished X by Y, Measured by Z', body: 'Write: "Built checkout API (Y) cutting load time by 40% (Z)."', note: 'Numbers make recruiters stop scrolling.' }], quiz: [{ q: 'Strongest resume bullet uses:', opts: ['Vague adjectives', 'Measurable impact numbers', 'Tiny font'], ans: 1, exp: 'Quantified results stand out!' }] },
+      { id: 'p7', cat: '18+ Career', title: 'Salary Negotiation 101', icon: '🤝', slides: [{ h: 'Never Name a Number First', body: 'Ask for the role’s budget range first, and anchor your ask to market data + skills.', note: 'Silence after stating your number is your superpower.' }], quiz: [{ q: 'Best anchor in salary talks:', opts: ['Personal bills', 'Market range + impact', 'Random guess'], ans: 1, exp: 'Anchor on market value and impact.' }] },
+      { id: 'p8', cat: '18+ Tech & AI', title: 'R-C-F AI Prompting', icon: '🤖', slides: [{ h: 'Role + Context + Format', body: 'Tell AI who to act as, your exact situation, and the output format you want.', note: 'Better prompts = 10x better answers.' }], quiz: [{ q: 'R-C-F stands for:', opts: ['Role, Context, Format', 'Run, Copy, Fix', 'Read, Code, Fast'], ans: 0, exp: 'Role + Context + Format!' }] },
+      { id: 'p9', cat: '18+ Tech & AI', title: 'UPI & Phishing Scam Radar', icon: '🛡️', slides: [{ h: 'Golden Rule of UPI', body: 'You NEVER enter your UPI PIN or scan a QR code to RECEIVE money!', note: 'Fake urgency ("KYC blocked!") is always a scam.' }], quiz: [{ q: 'Do you enter UPI PIN to receive cash?', opts: ['Yes', 'Never', 'Sometimes'], ans: 1, exp: 'PIN is strictly for sending money.' }] },
+      { id: 'p10', cat: '18+ Tech & AI', title: 'Password & 2FA Hygiene', icon: '🔐', slides: [{ h: 'Stop Reusing Passwords', body: 'One leaked site exposes every account sharing that password. Use app-based 2FA.', note: 'Authenticator apps beat SMS OTPs.' }], quiz: [{ q: 'Safer 2FA method:', opts: ['Authenticator app', 'Same password everywhere', 'Birthday PIN'], ans: 0, exp: 'Authenticator apps resist SIM-swap attacks.' }] },
+      { id: 'p11', cat: '18+ Psychology', title: 'Sunk Cost Fallacy', icon: '🧠', slides: [{ h: 'Let Go of Past Losses', body: 'Don’t stay in a bad choice just because you already spent time or money on it.', note: 'Judge choices by future value.' }], quiz: [{ q: 'Staying in a bad deal due to past spend is:', opts: ['Sunk Cost Fallacy', 'Compounding', 'Flow State'], ans: 0, exp: 'Sunk cost fallacy!' }] },
+      { id: 'p12', cat: '18+ Psychology', title: 'Confirmation Bias', icon: '🔍', slides: [{ h: 'Test Your Own Beliefs', body: 'Our brains filter for facts that agree with us. Ask: "What would prove me wrong?"', note: 'Reduces costly blind spots.' }], quiz: [{ q: 'Ignoring opposing evidence is:', opts: ['Confirmation Bias', 'Rule of 72', 'Deep Work'], ans: 0, exp: 'Confirmation bias!' }] },
+      { id: 'p13', cat: '18+ Health', title: 'Sleep & Caffeine Timing', icon: '😴', slides: [{ h: 'The 8-Hour Caffeine Rule', body: 'Caffeine has a ~5–6 hr half-life. Coffee at 5 PM still blocks deep sleep at 11 PM!', note: 'Morning sunlight = free energy.' }], quiz: [{ q: 'Late evening coffee hurts:', opts: ['Deep sleep quality', 'Shoe size', 'WiFi speed'], ans: 0, exp: 'Caffeine lingers for hours.' }] },
+      { id: 'p14', cat: '18+ Communication', title: 'Active Listening', icon: '🎙️', slides: [{ h: 'Listen to Understand', body: 'Summarize the other person’s point in one line before disagreeing—it defuses 80% of arguments.', note: 'Calm clarity beats loud volume.' }], quiz: [{ q: 'Best way to handle disagreement:', opts: ['Interrupt loudly', 'Summarize their view first', 'Walk away'], ans: 1, exp: 'Showing understanding builds trust.' }] }
+    ];
+
+    // ==================== 6 FUN KIDS LESSONS ====================
+    const KIDS_LESSONS = [
+      { id: 'k1', cat: 'Kids Space', title: 'Planets & Ringed Saturn', icon: '🪐', slides: [{ h: '8 Amazing Planets!', body: 'Mercury is tiny and speedy, Jupiter is giant, and Saturn wears sparkling rings made of ice and rock!', note: 'Earth is the only known planet with pizza!' }], quiz: [{ q: 'Which planet has giant icy rings?', opts: ['Mars', 'Saturn', 'Mercury'], ans: 1, exp: 'Saturn is famous for its icy rings!' }] },
+      { id: 'k2', cat: 'Kids Dinosaurs', title: 'T-Rex & Dino Giants', icon: '🦖', slides: [{ h: 'Kings of Ancient Earth', body: 'T-Rex had teeth as big as bananas, while Brachiosaurus had a neck 4 stories tall!', note: 'Birds today are living cousins of dinosaurs!' }], quiz: [{ q: 'How big were T-Rex teeth?', opts: ['Size of ants', 'Size of bananas', 'Invisible'], ans: 1, exp: 'Up to banana-sized!' }] },
+      { id: 'k3', cat: 'Kids Ocean', title: 'Octopus & Blue Whales', icon: '🐙', slides: [{ h: 'Ocean Superheroes', body: 'An octopus has 3 hearts and can squeeze through a hole the size of a coin!', note: 'Octopuses can change color too!' }], quiz: [{ q: 'How many hearts does an octopus have?', opts: ['1', '3', '10'], ans: 1, exp: 'Three hearts!' }] },
+      { id: 'k4', cat: 'Kids Science', title: 'How Rainbows Form', icon: '🌈', slides: [{ h: 'Sunlight + Raindrops = Magic', body: 'White sunlight hides 7 colors! Raindrops act like tiny prisms that split light into a rainbow.', note: 'Red is always on top!' }], quiz: [{ q: 'What splits sunlight into a rainbow?', opts: ['Clouds only', 'Raindrops', 'Thunder'], ans: 1, exp: 'Raindrops bend and split sunlight!' }] },
+      { id: 'k5', cat: 'Kids Body', title: 'Your Super Brain & Heart', icon: '🫀', slides: [{ h: '24/7 Powerhouse', body: 'Your heart beats about 100,000 times every day, and your brain sends messages faster than a race car!', note: 'Water keeps your brain sharp!' }], quiz: [{ q: 'How often does your heart beat?', opts: ['Only when running', 'Non-stop all day & night', 'Once an hour'], ans: 1, exp: 'Your heart beats non-stop!' }] },
+      { id: 'k6', cat: 'Kids Nature', title: 'Why Bees Love Flowers', icon: '🐝', slides: [{ h: 'Tiny Garden Helpers', body: 'Bees drink nectar and carry pollen from flower to flower, helping apples and mangoes grow!', note: 'Bees help grow yummy fruits!' }], quiz: [{ q: 'What do bees help grow?', opts: ['Rocks', 'Fruits & flowers', 'Cars'], ans: 1, exp: 'Bees pollinate flowers!' }] }
+    ];
+
+    const SQUAD = [
+      { id: 'fox', name: 'Cyber Fox', emoji: '🦊', cost: 0, vibe: 'Sharp & Fast' },
+      { id: 'bot', name: 'Neon Bot', emoji: '🤖', cost: 100, vibe: 'AI Master' },
+      { id: 'astro', name: 'Astro Kid', emoji: '🧑‍🚀', cost: 180, vibe: 'Zero Gravity' },
+      { id: 'dragon', name: 'Pixel Dragon', emoji: '🐲', cost: 300, vibe: 'Boss Slayer' }
+    ];
+
+    // ==================== STATE ====================
+    const KEY = 'sparkverse_v6_save';
+    const state = { zone: 'pro', coins: 100, xp: 0, avatar: 'fox', unlocked: ['fox'], donePro: [], doneKids: [], best: {} };
+
+    function getLevel() { return 1 + state.donePro.length; }
+    function loadSave() { try { const r = localStorage.getItem(KEY); if (r) Object.assign(state, JSON.parse(r)); } catch (e) {} applyZone(state.zone); syncUI(); }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} syncUI(); }
+
+    function syncUI() {
+      const lvl = getLevel();
+      document.getElementById('hud-level').textContent = lvl;
+      document.getElementById('hud-coins').textContent = state.coins;
+      const sq = SQUAD.find(s => s.id === state.avatar) || SQUAD[0];
+      document.getElementById('squad-cur-avatar').textContent = sq.emoji;
+      document.getElementById('squad-cur-name').textContent = sq.name;
+      document.getElementById('squad-cur-rank').textContent = `Level ${lvl} · ${state.xp} XP`;
+
+      document.getElementById('lesson-prog-text').textContent = `${state.donePro.length} / ${PRO_LESSONS.length} Lessons Done`;
+      document.getElementById('lesson-prog-pct').textContent = `Lv.${lvl}`;
+      document.getElementById('lesson-prog-bar').style.width = `${Math.max(6, (state.donePro.length / PRO_LESSONS.length) * 100)}%`;
+
+      document.getElementById('klesson-prog-text').textContent = `${state.doneKids.length} / ${KIDS_LESSONS.length} Fun Lessons Done`;
+      document.getElementById('games-tier-title').textContent = `Level ${lvl}: ${lvl >= 8 ? 'Legend Speed 🔥' : lvl >= 4 ? 'Pro Speed ⚡' : 'Rookie Speed'}`;
+      document.getElementById('games-tier-badge').textContent = `x${lvl}`;
+
+      renderLessonLists();
+      renderGameCards();
+      renderSquad();
+    }
+
+    function applyZone(zone) {
+      state.zone = zone;
+      const isKids = zone === 'kids';
+      document.getElementById('switch-pro').className = `px-3 py-1 rounded-lg transition cursor-pointer ${!isKids ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-500'}`;
+      document.getElementById('switch-kids').className = `px-3 py-1 rounded-lg transition cursor-pointer ${isKids ? 'bg-sky-500 text-white shadow-xs' : 'text-slate-500'}`;
+
+      ['nav-lessons', 'nav-games'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', isKids);
+        document.getElementById(id).classList.toggle('flex', !isKids);
+      });
+      ['nav-klessons', 'nav-kgames'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', !isKids);
+        document.getElementById(id).classList.toggle('flex', isKids);
+      });
+      switchTab(isKids ? 'kgames' : 'lessons');
+    }
+
+    function switchTab(tab) {
+      ['lessons', 'games', 'klessons', 'kgames', 'squad'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        if (b.classList.contains('hidden')) return;
+        const on = b.dataset.tab === tab;
+        const activeCls = state.zone === 'kids' ? 'bg-sky-500 text-white shadow-sm' : 'bg-indigo-600 text-white shadow-sm';
+        b.className = `nav-tab flex items-center gap-1.5 px-4 py-2 rounded-2xl cursor-pointer transition ${on ? activeCls : 'text-slate-500'}`;
+      });
+    }
+
+    // ==================== RENDER LESSONS ====================
+    function renderLessonLists() {
+      const renderInto = (elId, list, doneArr, isKids) => {
+        const box = document.getElementById(elId); box.innerHTML = '';
+        list.forEach(l => {
+          const done = doneArr.includes(l.id);
+          const b = document.createElement('button');
+          b.className = 'w-full text-left card-light rounded-2xl p-3.5 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer';
+          b.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-2xl shrink-0">${l.icon}</div>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">${l.cat}</div>
+                <div class="font-display font-bold text-sm text-slate-900">${l.title}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">${done ? 'Done ✓' : 'Start →'}</span>
+          `;
+          b.addEventListener('click', () => { SFX.tap(); openLesson(l, isKids); });
+          box.appendChild(b);
+        });
+      };
+      renderInto('lessons-container', PRO_LESSONS, state.donePro, false);
+      renderInto('klessons-container', KIDS_LESSONS, state.doneKids, true);
+    }
+
+    // ==================== RENDER 15 GAMES (6 IN 18+, 9 IN KIDS) ====================
+    function renderGameCards() {
+      const proGames = [
+        { id: 'wealth', title: '💸 Wealth Rush', tag: 'Finance · Live Tap', desc: 'Tap SIPs (+₹) & dodge Inflation/Impulse traps!', fn: () => startTapLane('wealth') },
+        { id: 'focus', title: '⚡ Focus Laser', tag: 'Deep Work · 3x3 Grid', desc: 'Tap Focus tasks fast & ignore Notification traps!', fn: () => startGridGame('focus') },
+        { id: 'shield', title: '🛡️ Scam & Bias Shield', tag: 'Tech/Psych · Blitz', desc: 'Spot live UPI scams & cognitive biases before timeout!', fn: () => startBlitz('shield') },
+        { id: 'market', title: '📈 Market Pulse', tag: 'Investing · Live Chart', desc: 'Buy low & sell high on a live moving ticker!', fn: startMarketGame },
+        { id: 'logic', title: '🧠 Speed Logic Sprint', tag: 'Mental Math · Blitz', desc: 'Solve rapid-fire sequences & Rule-of-72 math!', fn: () => startBlitz('logic') },
+        { id: 'hustle', title: '🚀 Hustle Dodge', tag: 'Reflex · Lane Mover', desc: 'Grab coffee & wins, dodge Burnout bombs!', fn: () => startMoverGame('hustle') }
+      ];
+      const kidsGames = [
+        { id: 'pop', title: '🎈 Balloon Pop Frenzy', tag: 'Pure Fun · Tapper', desc: 'Pop colorful balloons & stars, avoid bombs!', fn: () => startTapLane('pop') },
+        { id: 'fruit', title: '🍓 Fruit Rain Blitz', tag: 'Pure Fun · Tapper', desc: 'Tap sweet strawberries & mangoes, skip sour bombs!', fn: () => startTapLane('fruit') },
+        { id: 'simon', title: '🎵 Melody Simon Says', tag: 'Pure Fun · Music', desc: 'Watch the glowing musical pads & repeat the beat!', fn: startSimonGame },
+        { id: 'star', title: '🌟 Whack-a-Star Fever', tag: 'Pure Fun · 3x3 Fever', desc: 'Tap glowing stars super fast for combo points!', fn: () => startGridGame('star') },
+        { id: 'catch', title: '🍕 Snack Catcher', tag: 'Pure Fun · Mover', desc: 'Catch falling pizza & donuts, dodge stinky boots!', fn: () => startMoverGame('snack') },
+        { id: 'kmem', title: '🐼 Animal Pair Party', tag: 'Pure Fun · Memory', desc: 'Flip cards & match all 6 cute animal buddies!', fn: startKMemGame },
+        { id: 'frog', title: '🐸 Frog Hop Reflex', tag: 'Pure Fun · 3x3 Grid', desc: 'Tap happy frogs & stars, skip sleepy crocs!', fn: () => startGridGame('frog') },
+        { id: 'color', title: '🎨 Color Match Dash', tag: 'Pure Fun · Blitz', desc: 'Match the right color & shape before time ends!', fn: () => startBlitz('color') },
+        { id: 'space', title: '🚀 Space Rocket Dodge', tag: 'Pure Fun · Mover', desc: 'Steer your rocket to grab stars & dodge meteors!', fn: () => startMoverGame('space') }
+      ];
+
+      const build = (elId, arr, accent) => {
+        const box = document.getElementById(elId); box.innerHTML = '';
+        arr.forEach(g => {
+          const card = document.createElement('div');
+          card.className = 'card-light rounded-2xl p-4 flex items-center justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider ${accent}">${g.tag}</span>
+              <h3 class="font-display font-bold text-base text-slate-900 mt-0.5">${g.title}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${g.desc}</p>
+              <div class="text-[11px] font-bold text-amber-600 mt-1.5">Best: ${state.best[g.id] || 0}</div>
+            </div>
+            <button class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-display font-bold text-xs shrink-0 cursor-pointer active:scale-95 transition shadow-sm">Play →</button>
+          `;
+          card.querySelector('button').addEventListener('click', () => { SFX.tap(); g.fn(); });
+          box.appendChild(card);
+        });
+      };
+      build('pro-games-list', proGames, 'text-indigo-600');
+      build('kids-games-list', kidsGames, 'text-sky-600');
+    }
+
+    function renderSquad() {
+      const grid = document.getElementById('squad-grid'); grid.innerHTML = '';
+      SQUAD.forEach(s => {
+        const owned = state.unlocked.includes(s.id), active = state.avatar === s.id;
+        const b = document.createElement('button');
+        b.className = `card-light p-4 rounded-2xl text-left cursor-pointer ${active ? 'ring-2 ring-indigo-500' : ''}`;
+        b.innerHTML = `<div class="text-3xl mb-2">${s.emoji}</div><div class="font-display font-bold text-sm text-slate-900">${s.name}</div><div class="text-[11px] text-slate-500">${s.vibe}</div><div class="mt-2 text-xs font-bold text-indigo-600">${active ? 'Equipped ✓' : owned ? 'Tap to Equip' : `Unlock: ${s.cost} 🪙`}</div>`;
+        b.addEventListener('click', () => {
+          if (owned) { SFX.tap(); state.avatar = s.id; save(); }
+          else if (state.coins >= s.cost) { SFX.win(); fireConfetti(); state.coins -= s.cost; state.unlocked.push(s.id); state.avatar = s.id; save(); }
+          else { SFX.oops(); b.classList.add('animate-shake'); setTimeout(() => b.classList.remove('animate-shake'), 280); }
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    // ==================== LESSON PLAYER ====================
+    let curL = null, curS = 0, curKids = false, qRight = 0;
+    function openLesson(l, isKids) {
+      curL = l; curS = 0; curKids = isKids; qRight = 0;
+      document.getElementById('lp-cat').textContent = l.cat;
+      document.getElementById('lp-title').textContent = l.title;
+      document.getElementById('overlay-lesson').classList.remove('hidden');
+      renderLessonStep();
+    }
+
+    function renderLessonStep() {
+      const total = curL.slides.length + curL.quiz.length;
+      document.getElementById('lp-step').textContent = `${Math.min(curS + 1, total)}/${total}`;
+      const body = document.getElementById('lp-body');
+      if (curS < curL.slides.length) {
+        const s = curL.slides[curS];
+        body.innerHTML = `
+          <div class="space-y-4 my-auto">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-3xl">${curL.icon}</div>
+            <h3 class="font-display font-bold text-2xl text-slate-900">${s.h}</h3>
+            <p class="text-sm text-slate-700 leading-relaxed card-light p-4 rounded-2xl">${s.body}</p>
+            <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-800">💡 ${s.note}</div>
+          </div>
+          <div class="flex gap-3 pt-4">
+            ${curS > 0 ? '<button id="lp-prev" class="px-5 py-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm cursor-pointer">←</button>' : ''}
+            <button id="lp-next" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-display font-bold text-sm cursor-pointer shadow-md">${curS === curL.slides.length - 1 ? 'Quick Quiz →' : 'Next →'}</button>
+          </div>
+        `;
+        if (curS > 0) document.getElementById('lp-prev').addEventListener('click', () => { SFX.tap(); curS--; renderLessonStep(); });
+        document.getElementById('lp-next').addEventListener('click', () => { SFX.tap(); curS++; renderLessonStep(); });
+      } else if (curS < total) {
+        const q = curL.quiz[curS - curL.slides.length];
+        body.innerHTML = `
+          <div class="space-y-3 my-auto">
+            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">Quiz Check</span>
+            <h3 class="font-display font-bold text-xl text-slate-900">${q.q}</h3>
+            <div id="lp-opts" class="space-y-2.5 pt-1"></div>
+            <div id="lp-fb" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+          </div>
+          <button id="lp-qnext" class="hidden w-full py-3.5 rounded-xl bg-emerald-500 text-white font-display font-bold text-sm cursor-pointer shadow-md">Finish →</button>
+        `;
+        const opts = document.getElementById('lp-opts'); let locked = false;
+        q.opts.forEach((opt, i) => {
+          const b = document.createElement('button');
+          b.className = 'w-full text-left p-3.5 rounded-xl card-light text-sm font-medium text-slate-800 hover:bg-slate-50 cursor-pointer';
+          b.textContent = opt;
+          b.addEventListener('click', () => {
+            if (locked) return; locked = true;
+            const fb = document.getElementById('lp-fb'); fb.classList.remove('hidden');
+            if (i === q.ans) { SFX.win(); qRight++; b.classList.add('border-emerald-400', 'bg-emerald-50'); fb.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'; fb.textContent = `Correct! ${q.exp}`; }
+            else { SFX.oops(); b.classList.add('border-rose-400', 'bg-rose-50'); opts.children[q.ans].classList.add('border-emerald-400'); fb.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200'; fb.textContent = q.exp; }
+            document.getElementById('lp-qnext').classList.remove('hidden');
+          });
+          opts.appendChild(b);
+        });
+        document.getElementById('lp-qnext').addEventListener('click', () => { SFX.tap(); curS++; renderLessonStep(); });
+      } else {
+        const arr = curKids ? state.doneKids : state.donePro;
+        const first = !arr.includes(curL.id);
+        if (first) arr.push(curL.id);
+        const cAdd = first ? 60 : 15, xAdd = first ? 100 : 25;
+        state.coins += cAdd; state.xp += xAdd; save();
+        SFX.win(); fireConfetti();
+        body.innerHTML = `
+          <div class="text-center my-auto space-y-4">
+            <div class="text-6xl">🎓</div>
+            <h3 class="font-display font-bold text-2xl text-slate-900">${curKids ? 'Awesome Job!' : `Level Up! (Lv.${getLevel()})`}</h3>
+            <p class="text-sm text-slate-500">Score: ${qRight}/${curL.quiz.length}</p>
+            <div class="inline-flex gap-3"><span class="px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-bold text-sm">+${cAdd} 🪙</span><span class="px-4 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 font-bold text-sm">+${xAdd} ⚡</span></div>
+          </div>
+          <button id="lp-done" class="w-full py-3.5 rounded-xl bg-indigo-600 text-white font-display font-bold text-sm cursor-pointer">Done</button>
+        `;
+        document.getElementById('lp-done').addEventListener('click', () => { SFX.tap(); document.getElementById('overlay-lesson').classList.add('hidden'); });
+      }
+    }
+
+    // ==================== REWARD HELPER ====================
+    let lastReplay = null;
+    function showReward(id, title, sub, score, coins, xp, replayFn, closeFn) {
+      if (score > (state.best[id] || 0)) state.best[id] = score;
+      state.coins += coins; state.xp += xp; save();
+      lastReplay = () => { document.getElementById('modal-reward').classList.add('hidden'); replayFn(); };
+      document.getElementById('btn-rew-home').onclick = () => { SFX.tap(); document.getElementById('modal-reward').classList.add('hidden'); closeFn(); };
+      document.getElementById('rew-title').textContent = title;
+      document.getElementById('rew-sub').textContent = sub;
+      document.getElementById('rew-coins').textContent = `+${coins} 🪙`;
+      document.getElementById('rew-xp').textContent = `+${xp} ⚡`;
+      document.getElementById('modal-reward').classList.remove('hidden');
+      window.sparkAds?.roundEnded(() => {
+        state.coins += 25;
+        save();
+        document.getElementById('rew-coins').textContent = `+${coins + 25} 🪙`;
+      });
+    }
+
+    // ==================== ENGINE 1: TAPLANE (Wealth, Balloon Pop, Fruit Rain) ====================
+    let tlSpawn = null, tlLoop = null, tlClock = null;
+    function startTapLane(mode) {
+      const isWealth = mode === 'wealth', isFruit = mode === 'fruit';
+      const lvl = isWealth ? getLevel() : 1;
+      let score = 0, time = 30, items = [];
+      const arena = document.getElementById('tl-arena'); arena.innerHTML = '';
+      document.getElementById('tl-badge').textContent = isWealth ? `₹0 · Lv.${lvl}` : (isFruit ? '🍓 0' : '🎈 0');
+      document.getElementById('tl-time').textContent = '30';
+      document.getElementById('tl-hint').textContent = isWealth ? 'Tap 📈 SIPs! Avoid 🛍️ Impulse & 📉 Inflation!' : isFruit ? 'Tap sweet fruits (+15)! Skip 💣 Bombs!' : 'Tap Balloons (+10) & Stars (+30)! Avoid Bombs 💣!';
+      document.getElementById('overlay-taplane').classList.remove('hidden');
+
+      clearInterval(tlSpawn); clearInterval(tlLoop); clearInterval(tlClock);
+      tlSpawn = setInterval(() => {
+        const isBad = Math.random() < (isWealth ? Math.min(0.45, 0.22 + lvl * 0.03) : 0.18);
+        const el = document.createElement('button');
+        el.className = isWealth
+          ? `absolute px-3 py-1.5 rounded-xl font-bold text-xs cursor-pointer shadow-sm ${isBad ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-white'}`
+          : 'absolute text-4xl leading-none cursor-pointer';
+        el.textContent = isWealth
+          ? (isBad ? ['🛍️ Impulse -₹150', '📉 Inflation -₹100'][Math.floor(Math.random() * 2)] : ['📈 SIP +₹150', '💰 Save +₹100'][Math.floor(Math.random() * 2)])
+          : isFruit ? (isBad ? '💣' : ['🍓', '🥭', '🍉', '🍇'][Math.floor(Math.random() * 4)])
+          : (isBad ? '💣' : ['🎈', '🌟', '🩷', '🟡'][Math.floor(Math.random() * 4)]);
+        const val = isBad ? (isWealth ? -150 : -20) : (isWealth ? 150 : isFruit ? 15 : (el.textContent === '🌟' ? 30 : 10));
+        el.style.left = `${Math.floor(Math.random() * Math.max(40, (arena.clientWidth || 330) - 120)) + 8}px`;
+        const y = (arena.clientHeight || 460) + 10; el.style.top = `${y}px`;
+        const it = { el, y, sp: (isWealth ? 2.0 + lvl * 0.35 : 2.4) + Math.random() * 1.5 };
+        el.addEventListener('click', () => {
+          el.remove(); items = items.filter(x => x !== it);
+          if (isBad) { SFX.oops(); score = Math.max(0, score + val); }
+          else { SFX.pop(); score += val; }
+          document.getElementById('tl-badge').textContent = isWealth ? `₹${score} · Lv.${lvl}` : `${isFruit ? '🍓' : '🎈'} ${score}`;
+        });
+        arena.appendChild(el); items.push(it);
+      }, Math.max(300, 620 - lvl * 35));
+
+      tlLoop = setInterval(() => {
+        for (let i = items.length - 1; i >= 0; i--) {
+          items[i].y -= items[i].sp; items[i].el.style.top = `${items[i].y}px`;
+          if (items[i].y < -45) { items[i].el.remove(); items.splice(i, 1); }
+        }
+      }, 30);
+
+      tlClock = setInterval(() => {
+        time--; document.getElementById('tl-time').textContent = time;
+        if (time <= 0) {
+          stopTapLane(); SFX.win(); fireConfetti();
+          showReward(mode, isWealth ? 'Market Closed!' : 'Awesome Popping!', `Score: ${score}`, score, Math.max(20, Math.round(score * (isWealth ? 0.05 : 0.25))), 30 + lvl * 5, () => startTapLane(mode), () => document.getElementById('overlay-taplane').classList.add('hidden'));
+        }
+      }, 1000);
+    }
+    function stopTapLane() { clearInterval(tlSpawn); clearInterval(tlLoop); clearInterval(tlClock); }
+
+    // ==================== ENGINE 2: 3x3 GRID (Focus Laser, Frog Hop, Whack-a-Star) ====================
+    let ggSpawn = null, ggClock = null;
+    function startGridGame(mode) {
+      const isFocus = mode === 'focus', isStar = mode === 'star', lvl = isFocus ? getLevel() : 1;
+      let score = 0, time = 30;
+      const grid = document.getElementById('gg-grid'); grid.innerHTML = '';
+      document.getElementById('gg-badge').textContent = `Score: 0`;
+      document.getElementById('gg-time').textContent = '30';
+      document.getElementById('gg-hint').textContent = isFocus ? `Lv.${lvl}: Tap 💻📚 Focus! Ignore 📱🔔 Reels!` : isStar ? 'Tap 🌟 Stars & ⚡ Bolts super fast!' : 'Tap 🐸 Frogs & 🌟 Stars! Avoid 🐊 Crocs!';
+      const cells = [];
+      for (let i = 0; i < 9; i++) {
+        const b = document.createElement('button');
+        b.className = 'aspect-square rounded-2xl card-light flex flex-col items-center justify-center text-3xl cursor-pointer active:scale-95 transition';
+        b.dataset.t = '0';
+        b.addEventListener('click', () => {
+          if (b.dataset.t === '0') return;
+          const ok = b.dataset.t === 'good'; b.dataset.t = '0';
+          if (ok) { SFX.pop(); score += 15 * lvl; b.innerHTML = '<span class="text-xs font-bold text-emerald-600">+NICE!</span>'; }
+          else { SFX.oops(); score = Math.max(0, score - 20); b.innerHTML = '<span class="text-xs font-bold text-rose-500">OOPS!</span>'; }
+          document.getElementById('gg-badge').textContent = `Score: ${score}`;
+          setTimeout(() => { if (b.dataset.t === '0') b.innerHTML = ''; }, 220);
+        });
+        grid.appendChild(b); cells.push(b);
+      }
+      document.getElementById('overlay-gridgame').classList.remove('hidden');
+      clearInterval(ggSpawn); clearInterval(ggClock);
+      ggSpawn = setInterval(() => {
+        const emp = cells.filter(c => c.dataset.t === '0'); if (!emp.length) return;
+        const c = emp[Math.floor(Math.random() * emp.length)];
+        const bad = Math.random() < 0.25; c.dataset.t = bad ? 'bad' : 'good';
+        c.innerHTML = isFocus
+          ? (bad ? `<span>${['📱', '🔔'][Math.floor(Math.random() * 2)]}</span><span class="text-[10px] font-bold text-rose-500">IGNORE</span>` : `<span>${['💻', '📚'][Math.floor(Math.random() * 2)]}</span><span class="text-[10px] font-bold text-emerald-600">FOCUS</span>`)
+          : isStar ? (bad ? '💣' : ['🌟', '⚡'][Math.floor(Math.random() * 2)])
+          : (bad ? '🐊' : ['🐸', '🌟'][Math.floor(Math.random() * 2)]);
+        setTimeout(() => { if (c.dataset.t !== '0') { c.dataset.t = '0'; c.innerHTML = ''; } }, Math.max(550, 1100 - lvl * 75));
+      }, Math.max(300, 700 - lvl * 45));
+      ggClock = setInterval(() => {
+        time--; document.getElementById('gg-time').textContent = time;
+        if (time <= 0) {
+          stopGridGame(); SFX.win(); fireConfetti();
+          showReward(mode, 'Great Reflexes!', `Score: ${score}`, score, Math.max(20, Math.round(score * 0.2)), 30 + lvl * 5, () => startGridGame(mode), () => document.getElementById('overlay-gridgame').classList.add('hidden'));
+        }
+      }, 1000);
+    }
+    function stopGridGame() { clearInterval(ggSpawn); clearInterval(ggClock); }
+
+    // ==================== ENGINE 3: BLITZ (Scam Shield, Speed Logic, Color Match) ====================
+    let bzTimer = null;
+    function startBlitz(mode) {
+      const lvl = mode === 'color' ? 1 : getLevel();
+      let score = 0, streak = 0, hearts = 3, fuse = 100, locked = false, cur = null;
+      const bank = {
+        shield: [
+          { q: '"Enter UPI PIN to RECEIVE ₹5,000 cashback!"', opts: ['SMART ✅', 'SCAM 🚨'], ans: 1, exp: 'PIN is never for receiving!' },
+          { q: '"Save 20% in a SIP on payday before spending."', opts: ['SMART ✅', 'SCAM 🚨'], ans: 0, exp: '50/30/20 rule!' },
+          { q: '"Keep watching a bad movie only because you paid ₹350."', opts: ['SMART ✅', 'TRAP 🚨'], ans: 1, exp: 'Sunk Cost Fallacy!' },
+          { q: '"Use Role + Context + Format for AI prompts."', opts: ['SMART ✅', 'TRAP 🚨'], ans: 0, exp: 'R-C-F works great!' }
+        ],
+        logic: [
+          { q: 'Rule of 72: At 12% return, money doubles in?', opts: ['6 Years', '10 Years'], ans: 0, exp: '72 ÷ 12 = 6 years!' },
+          { q: 'Next in sequence: 4, 9, 14, 19, ?', opts: ['24', '25'], ans: 0, exp: 'Add +5 each step!' },
+          { q: 'Next in sequence: 2, 6, 12, 20, ?', opts: ['28', '30'], ans: 1, exp: '+4, +6, +8, +10 → 30!' },
+          { q: 'Credit card utilization should stay under:', opts: ['30%', '90%'], ans: 0, exp: 'Under 30% protects credit score!' }
+        ],
+        color: [
+          { q: 'Tap the SUNNY YELLOW fruit!', opts: ['🍌 Banana', '🍇 Grapes'], ans: 0, exp: 'Yum! Yellow Banana!' },
+          { q: 'Tap the OCEAN BLUE buddy!', opts: ['🍎 Apple', '🐳 Whale'], ans: 1, exp: 'Splash! Blue Whale!' },
+          { q: 'Tap the GREEN forest friend!', opts: ['🐸 Frog', '🍓 Berry'], ans: 0, exp: 'Ribbit! Green Frog!' }
+        ]
+      }[mode];
+
+      document.getElementById('bz-tag').textContent = mode === 'color' ? 'Kids Color Dash' : `Lv.${lvl} Blitz`;
+      document.getElementById('overlay-blitz').classList.remove('hidden');
+
+      function nextQ() {
+        locked = false; fuse = 100;
+        cur = bank[Math.floor(Math.random() * bank.length)];
+        document.getElementById('bz-prompt').textContent = cur.q;
+        document.getElementById('bz-fb').classList.add('hidden');
+        document.getElementById('bz-score').textContent = score;
+        document.getElementById('bz-streak').textContent = streak;
+        document.getElementById('bz-hearts').textContent = '❤️'.repeat(hearts) + '🖤'.repeat(3 - hearts);
+        const oDiv = document.getElementById('bz-opts'); oDiv.innerHTML = '';
+        cur.opts.forEach((txt, idx) => {
+          const b = document.createElement('button');
+          b.className = 'py-4 rounded-2xl card-light text-slate-900 font-display font-bold text-sm cursor-pointer active:scale-95';
+          b.textContent = txt; b.addEventListener('click', () => pick(idx)); oDiv.appendChild(b);
+        });
+      }
+
+      function pick(idx) {
+        if (locked) return; locked = true;
+        const fb = document.getElementById('bz-fb'); fb.classList.remove('hidden');
+        if (idx === cur.ans) {
+          SFX.win(); streak++; score += 25 * lvl;
+          fb.className = 'mt-3 text-xs font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200';
+          fb.textContent = `NICE! ${cur.exp}`;
+        } else {
+          SFX.oops(); streak = 0; hearts--;
+          fb.className = 'mt-3 text-xs font-bold px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+          fb.textContent = cur.exp;
+        }
+        setTimeout(() => {
+          if (hearts <= 0) {
+            clearInterval(bzTimer);
+            showReward(mode, 'Blitz Over!', `Score: ${score}`, score, Math.max(20, Math.round(score * 0.25)), 35 + lvl * 5, () => startBlitz(mode), () => document.getElementById('overlay-blitz').classList.add('hidden'));
+          } else nextQ();
+        }, 950);
+      }
+
+      nextQ(); clearInterval(bzTimer);
+      bzTimer = setInterval(() => {
+        if (locked) return;
+        fuse -= (1.3 + lvl * 0.22);
+        document.getElementById('bz-fuse').style.width = `${Math.max(0, fuse)}%`;
+        document.getElementById('bz-timer').textContent = `${Math.max(0, (fuse / 100) * 6).toFixed(1)}s`;
+        if (fuse <= 0) pick(-1);
+      }, 100);
+    }
+
+    // ==================== ENGINE 4: MARKET PULSE (18+) ====================
+    let mkLoop = null, mkClock = null;
+    function startMarketGame() {
+      const lvl = getLevel();
+      let cash = 1000, shares = 0, price = 100, time = 30, history = [100];
+      const canvas = document.getElementById('mk-canvas'), ctx = canvas.getContext('2d');
+      document.getElementById('overlay-market').classList.remove('hidden');
+
+      function updateMK() {
+        document.getElementById('mk-cash').textContent = `₹${cash}`;
+        document.getElementById('mk-shares').textContent = shares;
+        document.getElementById('mk-price').textContent = `₹${price}`;
+        canvas.width = canvas.clientWidth || 320; canvas.height = canvas.clientHeight || 160;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#4F46E5'; ctx.lineWidth = 3; ctx.beginPath();
+        history.forEach((p, i) => {
+          const x = (i / Math.max(1, history.length - 1)) * (canvas.width - 16) + 8;
+          const y = canvas.height - ((p - 40) / 160) * (canvas.height - 20) - 10;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+      document.getElementById('btn-mk-buy').onclick = () => { if (cash >= price) { SFX.pop(); cash -= price; shares++; updateMK(); } else SFX.oops(); };
+      document.getElementById('btn-mk-sell').onclick = () => { if (shares > 0) { SFX.win(); cash += shares * price; shares = 0; updateMK(); } else SFX.oops(); };
+
+      updateMK(); clearInterval(mkLoop); clearInterval(mkClock);
+      mkLoop = setInterval(() => {
+        price = Math.max(50, Math.min(190, price + Math.round((Math.random() - 0.48) * (14 + lvl * 3))));
+        history.push(price); if (history.length > 28) history.shift(); updateMK();
+      }, Math.max(320, 620 - lvl * 40));
+
+      mkClock = setInterval(() => {
+        time--; document.getElementById('mk-time').textContent = time;
+        if (time <= 0) {
+          stopMarket(); const finalVal = cash + shares * price;
+          SFX.win(); fireConfetti();
+          showReward('market', 'Closing Bell!', `Portfolio: ₹${finalVal}`, finalVal, Math.max(20, Math.round(Math.max(0, finalVal - 1000) * 0.15)), 40, startMarketGame, () => document.getElementById('overlay-market').classList.add('hidden'));
+        }
+      }, 1000);
+    }
+    function stopMarket() { clearInterval(mkLoop); clearInterval(mkClock); }
+
+    // ==================== ENGINE 5: MOVER (Snack Catcher, Space Dodge, Hustle Dodge) ====================
+    let mvSpawn = null, mvLoop = null;
+    function startMoverGame(mode) {
+      let score = 0, hearts = 3, bx = 130, items = [];
+      const arena = document.getElementById('mv-arena'); arena.querySelectorAll('.mv-drop').forEach(n => n.remove());
+      const player = document.getElementById('mv-player');
+      player.textContent = mode === 'space' ? '🚀' : mode === 'hustle' ? '🏃' : '🧺';
+      player.style.left = '130px';
+      document.getElementById('mv-badge').textContent = 'Score: 0';
+      document.getElementById('mv-hearts').textContent = '❤️❤️❤️';
+      document.getElementById('overlay-mover').classList.remove('hidden');
+
+      const move = (dx) => {
+        const maxX = (arena.clientWidth || 340) - 70;
+        bx = Math.max(6, Math.min(maxX, bx + dx));
+        player.style.left = `${bx}px`;
+      };
+      document.getElementById('btn-mv-left').onclick = () => move(-40);
+      document.getElementById('btn-mv-right').onclick = () => move(40);
+
+      clearInterval(mvSpawn); clearInterval(mvLoop);
+      mvSpawn = setInterval(() => {
+        const bad = Math.random() < 0.25;
+        const el = document.createElement('div'); el.className = 'mv-drop absolute text-3xl leading-none pointer-events-none';
+        el.textContent = bad ? (mode === 'space' ? '☄️' : mode === 'hustle' ? '💣' : '🥾') : (mode === 'space' ? '⭐' : mode === 'hustle' ? '☕' : ['🍕', '🍩', '🍦'][Math.floor(Math.random() * 3)]);
+        const x = Math.floor(Math.random() * Math.max(30, (arena.clientWidth || 340) - 44)) + 8;
+        el.style.left = `${x}px`; el.style.top = '-30px'; arena.appendChild(el);
+        items.push({ el, x, y: -30, bad, sp: 3.2 + Math.min(2.5, score * 0.01) });
+      }, 700);
+
+      mvLoop = setInterval(() => {
+        const h = arena.clientHeight || 440;
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i]; it.y += it.sp; it.el.style.top = `${it.y}px`;
+          if (it.y >= h - 66 && it.y <= h - 18 && it.x >= bx - 22 && it.x <= bx + 62) {
+            it.el.remove(); items.splice(i, 1);
+            if (it.bad) {
+              SFX.oops(); hearts--; document.getElementById('mv-hearts').textContent = '❤️'.repeat(Math.max(0, hearts)) + '🖤'.repeat(Math.max(0, 3 - hearts));
+              if (hearts <= 0) {
+                stopMover(); SFX.win(); fireConfetti();
+                showReward(mode, 'Run Over!', `Score: ${score}`, score, Math.max(15, Math.round(score * 0.3)), 30, () => startMoverGame(mode), () => document.getElementById('overlay-mover').classList.add('hidden'));
+                return;
+              }
+            } else { SFX.pop(); score += 10; document.getElementById('mv-badge').textContent = `Score: ${score}`; }
+          } else if (it.y > h) { it.el.remove(); items.splice(i, 1); }
+        }
+      }, 30);
+    }
+    function stopMover() { clearInterval(mvSpawn); clearInterval(mvLoop); }
+
+    // ==================== ENGINE 6: ANIMAL PAIR PARTY ====================
+    function startKMemGame() {
+      const deck = ['🐼', '🦁', '🐸', '🦊', '🐙', '🦄', '🐼', '🦁', '🐸', '🦊', '🐙', '🦄'].sort(() => Math.random() - 0.5);
+      let moves = 0, pairs = 0, flipped = [], locked = false;
+      document.getElementById('kmem-moves').textContent = '0';
+      const grid = document.getElementById('kmem-grid'); grid.innerHTML = '';
+      document.getElementById('overlay-kmem').classList.remove('hidden');
+      deck.forEach(emo => {
+        const c = document.createElement('button');
+        c.className = 'aspect-square rounded-2xl card-light text-3xl font-bold flex items-center justify-center cursor-pointer';
+        c.textContent = '❓'; c.dataset.d = '0';
+        c.addEventListener('click', () => {
+          if (locked || c.dataset.d === '1' || flipped.includes(c)) return;
+          SFX.tap(); c.textContent = emo; flipped.push(c);
+          if (flipped.length === 2) {
+            moves++; document.getElementById('kmem-moves').textContent = moves;
+            const [a, b] = flipped;
+            if (a.textContent === b.textContent) {
+              SFX.win(); a.dataset.d = '1'; b.dataset.d = '1'; a.classList.add('ring-2', 'ring-emerald-400', 'bg-emerald-50'); b.classList.add('ring-2', 'ring-emerald-400', 'bg-emerald-50');
+              pairs++; flipped = [];
+              if (pairs === 6) {
+                fireConfetti();
+                setTimeout(() => showReward('kmem', 'All Matched!', `${moves} moves!`, Math.max(10, 40 - moves), 45, 35, startKMemGame, () => document.getElementById('overlay-kmem').classList.add('hidden')), 350);
+              }
+            } else {
+              locked = true; setTimeout(() => { a.textContent = '❓'; b.textContent = '❓'; flipped = []; locked = false; }, 600);
+            }
+          }
+        });
+        grid.appendChild(c);
+      });
+    }
+
+    // ==================== ENGINE 7: MELODY SIMON SAYS (NEW KIDS GAME!) ====================
+    const SIMON_NOTES = [261.6, 329.6, 392.0, 523.2];
+    let simSeq = [], simIdx = 0, simBusy = true;
+    function startSimonGame() {
+      simSeq = []; simIdx = 0; simBusy = true;
+      document.getElementById('overlay-simon').classList.remove('hidden');
+      nextSimonRound();
+    }
+    function flashPad(padIdx) {
+      const pads = document.querySelectorAll('.sim-pad');
+      const p = pads[padIdx];
+      SFX.note(SIMON_NOTES[padIdx]);
+      p.classList.add('ring-4', 'ring-slate-900', 'scale-95', 'brightness-110');
+      setTimeout(() => p.classList.remove('ring-4', 'ring-slate-900', 'scale-95', 'brightness-110'), 320);
+    }
+    function nextSimonRound() {
+      simBusy = true; simIdx = 0;
+      simSeq.push(Math.floor(Math.random() * 4));
+      document.getElementById('sim-round').textContent = simSeq.length;
+      document.getElementById('sim-status').textContent = 'Watch the glowing beat!';
+      simSeq.forEach((pad, i) => {
+        setTimeout(() => {
+          flashPad(pad);
+          if (i === simSeq.length - 1) {
+            setTimeout(() => {
+              simBusy = false;
+              document.getElementById('sim-status').textContent = 'Your turn! Repeat the beat!';
+            }, 420);
+          }
+        }, 550 * (i + 1));
+      });
+    }
+    document.querySelectorAll('.sim-pad').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (simBusy) return;
+        const p = Number(btn.dataset.pad);
+        flashPad(p);
+        if (p === simSeq[simIdx]) {
+          simIdx++;
+          if (simIdx === simSeq.length) {
+            simBusy = true;
+            document.getElementById('sim-status').textContent = 'Nice! Next beat...';
+            setTimeout(nextSimonRound, 700);
+          }
+        } else {
+          SFX.oops(); simBusy = true;
+          const rounds = Math.max(0, simSeq.length - 1);
+          showReward('simon', 'Beat Missed!', `Reached Round ${simSeq.length}!`, rounds * 15, Math.max(15, rounds * 12), 25 + rounds * 5, startSimonGame, () => document.getElementById('overlay-simon').classList.add('hidden'));
+        }
+      });
+    });
+
+    // ==================== WIRING ====================
+    document.getElementById('btn-enter-pro').addEventListener('click', () => { SFX.win(); applyZone('pro'); document.getElementById('view-splash').classList.add('opacity-0', 'pointer-events-none'); });
+    document.getElementById('btn-enter-kids').addEventListener('click', () => { SFX.win(); applyZone('kids'); document.getElementById('view-splash').classList.add('opacity-0', 'pointer-events-none'); });
+    document.getElementById('switch-pro').addEventListener('click', () => { SFX.tap(); applyZone('pro'); save(); });
+    document.getElementById('switch-kids').addEventListener('click', () => { SFX.tap(); applyZone('kids'); save(); });
+    document.getElementById('btn-mute').addEventListener('click', () => SFX.toggle());
+
+    document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => { SFX.tap(); switchTab(b.dataset.tab); }));
+    document.getElementById('btn-close-lesson').addEventListener('click', () => { SFX.tap(); document.getElementById('overlay-lesson').classList.add('hidden'); });
+    document.getElementById('btn-exit-taplane').addEventListener('click', () => { SFX.tap(); stopTapLane(); document.getElementById('overlay-taplane').classList.add('hidden'); });
+    document.getElementById('btn-exit-gridgame').addEventListener('click', () => { SFX.tap(); stopGridGame(); document.getElementById('overlay-gridgame').classList.add('hidden'); });
+    document.getElementById('btn-exit-blitz').addEventListener('click', () => { SFX.tap(); clearInterval(bzTimer); document.getElementById('overlay-blitz').classList.add('hidden'); });
+    document.getElementById('btn-exit-market').addEventListener('click', () => { SFX.tap(); stopMarket(); document.getElementById('overlay-market').classList.add('hidden'); });
+    document.getElementById('btn-exit-mover').addEventListener('click', () => { SFX.tap(); stopMover(); document.getElementById('overlay-mover').classList.add('hidden'); });
+    document.getElementById('btn-exit-kmem').addEventListener('click', () => { SFX.tap(); document.getElementById('overlay-kmem').classList.add('hidden'); });
+    document.getElementById('btn-exit-simon').addEventListener('click', () => { SFX.tap(); simBusy = true; document.getElementById('overlay-simon').classList.add('hidden'); });
+    document.getElementById('btn-rew-again').addEventListener('click', () => { SFX.tap(); if (lastReplay) lastReplay(); });
+    document.getElementById('btn-wipe-save').addEventListener('click', () => { SFX.oops(); Object.assign(state, { coins: 100, xp: 0, avatar: 'fox', unlocked: ['fox'], donePro: [], doneKids: [], best: {} }); save(); });
+
+    window.addEventListener('load', loadSave);
+  </script>
+</body>
+</html>

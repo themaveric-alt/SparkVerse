@@ -1,0 +1,20 @@
+{
+  "name": "sparkverse",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:web": "esbuild src/ads.js --bundle --outfile=www/ads.js && tailwindcss -i src/styles.css -o www/styles.css --content www/index.html --minify && cp node_modules/canvas-confetti/dist/confetti.browser.js www/confetti.js",
+    "sync": "npm run build:web && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "6.2.1",
+    "@capacitor/android": "6.2.1",
+    "@capacitor-community/admob": "6.2.0",
+    "canvas-confetti": "1.9.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1",
+    "esbuild": "0.25.12",
+    "tailwindcss": "3.4.17"
+  }
+}

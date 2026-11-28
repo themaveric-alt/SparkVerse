@@ -1,0 +1,8 @@
+node_modules/
+*.keystore
+*.jks
+*.p12
+base64.txt
+www/ads.js
+www/styles.css
+www/confetti.js

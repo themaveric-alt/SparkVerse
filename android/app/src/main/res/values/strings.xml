@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SparkVerse</string>
+    <string name="title_activity_main">SparkVerse</string>
+    <string name="package_name">com.trenish.sparkverse</string>
+    <string name="custom_url_scheme">com.trenish.sparkverse</string>
+</resources>
