@@ -1,8 +1,8 @@
 import { Capacitor } from '@capacitor/core';
 import { AdMob, InterstitialAdPluginEvents as I, RewardAdPluginEvents as R } from '@capacitor-community/admob';
 
-const interstitialId = 'ca-app-pub-3940256099942544/1033173712';
-const rewardedId = 'ca-app-pub-3940256099942544/5224354917';
+const interstitialId = 'ca-app-pub-7777204645788312/3022676089';
+const rewardedId = 'ca-app-pub-7777204645788312/8821797673';
 
 async function startAds() {
   const button = document.getElementById('bonus-ad');
