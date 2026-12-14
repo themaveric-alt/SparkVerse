@@ -1,0 +1,1 @@
+{"name":"purecheck-cloud","private":true,"type":"module","main":"index.js","engines":{"node":"22"},"dependencies":{"firebase-functions":"^7.0.0"}}

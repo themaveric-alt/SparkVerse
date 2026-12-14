@@ -1,0 +1,8 @@
+rules_version = '2';
+service firebase.storage { match /b/{bucket}/o {
+ match /users/{uid}/{kind}/{id} {
+  function own(){return request.auth != null && request.auth.uid == uid && kind in ['labels','cards'];}
+  allow read,delete: if own();
+  allow create,update: if own() && request.resource.size <= 4*1024*1024 && request.resource.contentType.matches('image/(png|jpeg|webp)');
+ }
+}}
